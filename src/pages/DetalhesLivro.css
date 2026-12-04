@@ -16,6 +16,26 @@
   transition: background-color 0.2s ease;
 }
 
+.detalhes-livro__acoes {
+  display: flex;
+  gap: 12px;
+}
+
+.detalhes-livro__editar {
+  margin-bottom: 24px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #4f8a70;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.detalhes-livro__editar:hover {
+  background-color: #3d705a;
+}
+
 .detalhes-livro__voltar:hover {
   background-color: #f3f4f6;
 }
@@ -42,6 +62,13 @@
   object-fit: contain;
   object-position: top;
   background-color: #f9fafb;
+}
+
+.detalhes-livro__capa--vazia {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  color: #6b7280;
 }
 
 .detalhes-livro__informacoes {
@@ -91,6 +118,10 @@
   overflow-wrap: anywhere;
 }
 
+.detalhes-livro__erro {
+  color: #b91c1c;
+}
+
 @media (max-width: 640px) {
   .detalhes-livro {
     width: calc(100% - 32px);
@@ -107,6 +138,15 @@
     width: min(100%, 260px);
     max-height: 360px;
     justify-self: center;
+  }
+
+  .detalhes-livro__acoes {
+    flex-direction: column;
+  }
+
+  .detalhes-livro__voltar,
+  .detalhes-livro__editar {
+    width: 100%;
   }
 
   .detalhes-livro__informacoes h1 {

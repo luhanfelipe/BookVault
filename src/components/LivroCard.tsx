@@ -1,26 +1,36 @@
-import type { Livro } from '../types/Livro'
+import { statusLeituraLabels, type Livro } from '../types/Livro'
 import './LivroCard.css'
 
 interface LivroCardProps {
   livro: Livro
+  onSelecionar: (id: string) => void
 }
 
-function LivroCard({ livro }: LivroCardProps) {
+function LivroCard({ livro, onSelecionar }: LivroCardProps) {
+  const generoPrincipal =
+    livro.categorias.find((categoria) => categoria.principal) ??
+    livro.categorias[0]
+
   return (
     <article className="livro-card">
-      <img
-        className="livro-card__capa"
-        src={livro.capa}
-        alt={`Capa do livro ${livro.titulo}`}
-      />
+      {livro.capaUrl ? (
+        <img
+          className="livro-card__capa"
+          src={livro.capaUrl}
+          alt={`Capa do livro ${livro.titulo}`}
+        />
+      ) : (
+        <div className="livro-card__capa livro-card__capa--vazia">
+          Sem capa
+        </div>
+      )}
 
       <div className="livro-card__conteudo">
-        <span className={`livro-card__status livro-card__status--${livro.status
-          .toLowerCase()
-          .replaceAll(' ', '-')
-          .replaceAll('ã', 'a')}`}
+        <span className={`livro-card__status livro-card__status--${livro.statusLeitura
+          .replace('QueroLer', 'quero-ler')
+          .toLowerCase()}`}
         >
-          {livro.status}
+          {statusLeituraLabels[livro.statusLeitura]}
         </span>
 
         <h2 className="livro-card__titulo">{livro.titulo}</h2>
@@ -28,16 +38,27 @@ function LivroCard({ livro }: LivroCardProps) {
       </div>
 
       <div className="livro-card__generos">
-        <span className="livro-card__genero-principal">
-          {livro.generoPrincipal}
-        </span>
-
-        {livro.subgeneros.length > 0 && (
-          <p className="livro-card__subgeneros">
-            {livro.subgeneros.join(' • ')}
-          </p>
+        {generoPrincipal && (
+          <span className="livro-card__genero-principal">
+            {generoPrincipal.nome}
+          </span>
         )}
+        {livro.categorias
+          .filter((categoria) => categoria.id !== generoPrincipal?.id)
+          .map((categoria) => (
+            <span className="livro-card__genero-secundario" key={categoria.id}>
+              {categoria.nome}
+            </span>
+          ))}
       </div>
+
+      <button
+        className="livro-card__detalhes"
+        type="button"
+        onClick={() => onSelecionar(livro.id)}
+      >
+        Ver detalhes
+      </button>
     </article>
   )
 }

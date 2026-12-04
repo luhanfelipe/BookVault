@@ -1,86 +1,53 @@
-
-export const generosLiterarios = {
-  Fantasia: [
-    'Alta fantasia',
-    'Fantasia épica',
-    'Fantasia urbana',
-    'Fantasia sombria',
-  ],
-  Romance: [
-    'Romance histórico',
-    'Romance contemporâneo',
-    'Romance de época',
-    'Romance policial',
-  ],
-  'Ficção científica': [
-    'Distopia',
-    'Space opera',
-    'Cyberpunk',
-    'Viagem no tempo',
-  ],
-  Terror: [
-    'Terror psicológico',
-    'Terror sobrenatural',
-    'Gótico',
-  ],
-  Mistério: [
-    'Investigação criminal',
-    'Enigma',
-    'Suspense psicológico',
-  ],
-  Aventura: [
-    'Exploração',
-    'Sobrevivência',
-    'Jornada',
-  ],
-  Drama: [
-    'Drama psicológico',
-    'Drama familiar',
-    'Tragédia',
-  ],
-  Biografia: [
-    'Autobiografia',
-    'Memórias',
-    'Biografia histórica',
-  ],
-  História: [
-    'História antiga',
-    'História medieval',
-    'História moderna',
-  ],
-  Poesia: [
-    'Poesia lírica',
-    'Poesia épica',
-    'Poesia contemporânea',
-  ],
-  'Não ficção': [
-    'Filosofia',
-    'Ciência',
-    'Desenvolvimento pessoal',
-    'Ensaios',
-  ],
-} as const
-
-export type GeneroPrincipal = keyof typeof generosLiterarios
-
-export type Subgenero =
-  (typeof generosLiterarios)[GeneroPrincipal][number]
-
 export type StatusLeitura =
-  | 'Quero ler'
+  | 'QueroLer'
   | 'Lendo'
   | 'Lido'
-  | 'Em pausa'
   | 'Abandonado'
+
+export interface CategoriaLivro {
+  id: string
+  nome: string
+  principal: boolean
+}
+
+export interface Categoria {
+  id: string
+  nome: string
+}
 
 export interface Livro {
   id: string
   titulo: string
   autor: string
-  capa: string
+  descricao: string | null
+  capaUrl: string | null
+  anoPublicacao: number | null
   nota: number | null
-  status: StatusLeitura
-  observacoes: string
-  generoPrincipal: GeneroPrincipal
-  subgeneros: Subgenero[]
+  statusLeitura: StatusLeitura
+  observacoes: string | null
+  categorias: CategoriaLivro[]
+}
+
+export interface LivroEdicao {
+  titulo: string
+  autor: string
+  descricao: string | null
+  capaUrl: string | null
+  anoPublicacao: number | null
+  nota: number | null
+  statusLeitura: StatusLeitura
+  observacoes: string | null
+  bibliotecaId: string
+  categoriasIds: string[]
+}
+
+export const statusLeituraLabels: Record<StatusLeitura, string> = {
+  QueroLer: 'Quero ler',
+  Lendo: 'Lendo',
+  Lido: 'Lido',
+  Abandonado: 'Abandonado',
+}
+
+export function isStatusLeitura(value: string): value is StatusLeitura {
+  return Object.hasOwn(statusLeituraLabels, value)
 }

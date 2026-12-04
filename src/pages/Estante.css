@@ -6,6 +6,10 @@
 }
 
 .estante__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   margin-bottom: 28px;
 }
 
@@ -17,6 +21,21 @@
 .estante__cabecalho p {
   margin: 0;
   color: #6b7280;
+}
+
+.estante__botao-cadastrar {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #4f8a70;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.estante__botao-cadastrar:hover {
+  background-color: #3d705a;
 }
 
 /* Estatísticas */
@@ -67,14 +86,24 @@
   gap: 8px;
 }
 
+.estante__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
 .estante__pesquisa {
   max-width: 520px;
-  margin-bottom: 20px;
+  flex: 1 1 320px;
+  margin-bottom: 0;
 }
 
 .estante__filtros {
   max-width: 300px;
-  margin-bottom: 28px;
+  flex: 1 1 220px;
+  margin-bottom: 0;
 }
 
 .estante__pesquisa label,
@@ -128,6 +157,11 @@
   text-align: center;
 }
 
+.estante__erro {
+  margin: 0 0 20px;
+  color: #b91c1c;
+}
+
 /* Responsividade */
 
 @media (max-width: 768px) {
@@ -166,6 +200,20 @@
   .estante__pesquisa,
   .estante__filtros {
     max-width: none;
+  }
+
+  .estante__controles {
+    display: grid;
+    gap: 16px;
+  }
+
+  .estante__cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .estante__botao-cadastrar {
+    width: 100%;
   }
 
   .estante__grade {

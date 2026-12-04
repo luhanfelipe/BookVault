@@ -31,35 +31,41 @@ public static class DbInitializer
             await context.SaveChangesAsync();
         }
 
-        // Popula as categorias padrão caso a biblioteca ainda não tenha nenhuma
-        var possuiCategorias = await context.Categorias
-            .AnyAsync(c => c.BibliotecaId == BibliotecaPadraoId);
-
-        if (!possuiCategorias)
+        var nomesCategorias = new[]
         {
-            var nomesCategorias = new[]
-            {
-                "Fantasia",
-                "Romance",
-                "Ficção científica",
-                "Terror",
-                "Mistério",
-                "Aventura",
-                "Drama",
-                "Biografia",
-                "História",
-                "Poesia",
-                "Não ficção"
-            };
+            "Fantasia",
+            "Romance",
+            "Ficção científica",
+            "Terror",
+            "Mistério",
+            "Suspense",
+            "Aventura",
+            "Drama",
+            "Biografia",
+            "História",
+            "Poesia",
+            "Não ficção"
+        };
 
-            var categorias = nomesCategorias.Select(nome => new Categoria
+        var nomesExistentes = await context.Categorias
+            .Where(c => c.BibliotecaId == BibliotecaPadraoId)
+            .Select(c => c.Nome)
+            .ToListAsync();
+        var nomesExistentesNormalizados = nomesExistentes
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var categoriasNovas = nomesCategorias
+            .Where(nome => !nomesExistentesNormalizados.Contains(nome))
+            .Select(nome => new Categoria
             {
                 Id = Guid.NewGuid(),
                 Nome = nome,
                 BibliotecaId = BibliotecaPadraoId
             });
 
-            context.Categorias.AddRange(categorias);
+        if (categoriasNovas.Any())
+        {
+            context.Categorias.AddRange(categoriasNovas);
             await context.SaveChangesAsync();
         }
     }

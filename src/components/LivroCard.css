@@ -22,6 +22,12 @@
   background-color: #f3f4f6;
 }
 
+.livro-card__capa--vazia {
+  display: grid;
+  place-items: center;
+  color: #6b7280;
+}
+
 .livro-card__conteudo {
   padding: 16px;
 }
@@ -86,9 +92,28 @@
   font-weight: 600;
 }
 
-.livro-card__subgeneros {
-  margin-top: 6px;
-  color: #777;
+.livro-card__genero-secundario {
+  display: inline-block;
+  margin: 0 0 4px 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: #f3f4f6;
+  color: #4b5563;
   font-size: 0.75rem;
-  line-height: 1.4;
+}
+
+.livro-card__detalhes {
+  margin: 0 16px 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4f8a70;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.livro-card__detalhes:hover {
+  text-decoration: underline;
 }
