@@ -1,241 +1,313 @@
-
 .estante {
-  width: min(100% - 48px, 1200px);
+  width: min(100% - 48px, 1240px);
   margin: 0 auto;
-  padding: 40px 0;
+  padding: clamp(24px, 5vw, 56px) 0 72px;
 }
 
 .estante__cabecalho {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
+  overflow: hidden;
   margin-bottom: 28px;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgb(211 155 79 / 28%), transparent 34%),
+    linear-gradient(118deg, #20372d 0%, #314438 52%, #59432c 100%);
+  box-shadow: 0 22px 54px rgb(46 35 25 / 18%);
+  color: #fbf5e9;
+}
+
+.estante__cabecalho::after {
+  position: absolute;
+  right: 12%;
+  bottom: -96px;
+  width: 260px;
+  height: 180px;
+  border: 1px solid rgb(245 214 164 / 15%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: rotate(-24deg);
+}
+
+.estante__cabecalho > div,
+.estante__botao-cadastrar {
+  position: relative;
+  z-index: 1;
 }
 
 .estante__cabecalho h1 {
-  margin: 0 0 8px;
-  font-size: 2rem;
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
 }
 
 .estante__cabecalho p {
+  max-width: 470px;
   margin: 0;
-  color: #6b7280;
+  color: rgb(251 245 233 / 76%);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.estante__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: #e7b66f;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.estante__marca::before {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  content: "";
 }
 
 .estante__botao-cadastrar {
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 8px;
-  background-color: #4f8a70;
-  color: #ffffff;
-  font: inherit;
-  font-weight: 600;
+  flex: 0 0 auto;
+  padding: 13px 20px;
+  border: 1px solid rgb(255 240 211 / 40%);
+  border-radius: 11px;
+  background: #d29a4d;
+  box-shadow: 0 8px 18px rgb(17 28 22 / 18%);
+  color: #2e281f;
+  font-size: 0.93rem;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .estante__botao-cadastrar:hover {
-  background-color: #3d705a;
+  background: #e1ad62;
+  box-shadow: 0 12px 24px rgb(17 28 22 / 24%);
+  transform: translateY(-2px);
 }
-
-/* Estatísticas */
 
 .estante__estatisticas {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 32px;
+  gap: 16px;
+  margin-bottom: 30px;
 }
 
 .estatistica {
-  padding: 24px;
-  background-color: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+  position: relative;
+  overflow: hidden;
+  padding: 21px 23px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(251 248 240 / 88%);
+  box-shadow: 0 8px 24px rgb(52 37 25 / 5%);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.estatistica::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--forest-light);
+  content: "";
+}
+
+.estatistica:nth-child(even)::before {
+  background: var(--amber);
 }
 
 .estatistica:hover {
+  box-shadow: var(--shadow);
   transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
 }
 
 .estatistica h2 {
-  margin: 0 0 12px;
-  color: #6b7280;
-  font-size: 0.95rem;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.83rem;
   font-weight: 600;
+  letter-spacing: 0.025em;
 }
 
 .estatistica p {
   margin: 0;
-  color: #7c3aed;
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-/* Pesquisa e filtros */
-
-.estante__pesquisa,
-.estante__filtros {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.15rem;
+  line-height: 1;
 }
 
 .estante__controles {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(251 248 240 / 72%);
+}
+
+.estante__pesquisa,
+.estante__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .estante__pesquisa {
-  max-width: 520px;
-  flex: 1 1 320px;
-  margin-bottom: 0;
+  flex: 1 1 300px;
 }
 
 .estante__filtros {
-  max-width: 300px;
-  flex: 1 1 220px;
-  margin-bottom: 0;
+  flex: 0 1 220px;
 }
 
 .estante__pesquisa label,
 .estante__filtros label {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #374151;
+  color: #5d5145;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .estante__pesquisa input,
 .estante__filtros select {
   width: 100%;
-  box-sizing: border-box;
-  padding: 12px 16px;
-  border: 1px solid #d1d5db;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid rgb(74 53 36 / 18%);
   border-radius: 10px;
-  background-color: #fff;
-  color: #111827;
+  background: #fffdf8;
+  color: var(--ink);
   font: inherit;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .estante__pesquisa input::placeholder {
-  color: #9ca3af;
+  color: #a29789;
 }
 
 .estante__pesquisa input:focus,
 .estante__filtros select:focus {
+  border-color: #6f856b;
   outline: none;
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 3px rgb(124 58 237 / 15%);
+  box-shadow: 0 0 0 3px rgb(73 98 75 / 14%);
 }
-
-/* Grade de livros */
 
 .estante__grade {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 22px;
 }
 
 .estante__sem-resultados {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 24px;
-  border: 1px dashed #d1d5db;
-  border-radius: 10px;
-  color: #6b7280;
+  padding: 36px 24px;
+  border: 1px dashed rgb(74 53 36 / 25%);
+  border-radius: 16px;
+  background: rgb(251 248 240 / 55%);
+  color: var(--muted);
   text-align: center;
 }
 
 .estante__erro {
   margin: 0 0 20px;
-  color: #b91c1c;
+  padding: 12px 16px;
+  border: 1px solid rgb(155 67 46 / 22%);
+  border-radius: 10px;
+  background: #fbebe4;
+  color: #8e3f2d;
 }
 
-/* Responsividade */
-
-@media (max-width: 768px) {
-  .estante__estatisticas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .estante {
-    width: calc(100% - 32px);
-    padding: 24px 0;
-  }
-
-  .estante__cabecalho h1 {
-    font-size: 1.6rem;
-  }
-
-  .estante__estatisticas {
-    gap: 12px;
-  }
-
-  .estatistica {
-    padding: 16px;
-  }
-
-  .estatistica h2 {
-    font-size: 0.85rem;
-  }
-
-  .estatistica p {
-    font-size: 1.7rem;
-  }
-
-  .estante__pesquisa,
-  .estante__filtros {
-    max-width: none;
-  }
-
-  .estante__controles {
-    display: grid;
-    gap: 16px;
-  }
-
+@media (max-width: 760px) {
   .estante__cabecalho {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .estante__estatisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .estante__botao-cadastrar {
     width: 100%;
   }
 
-  .estante__grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .livro-card__capa {
-    height: 200px;
-  }
-
-  .livro-card__conteudo {
-    padding: 12px;
+  .estante__filtros {
+    flex: 1 1 200px;
   }
 }
 
-.estante__marca {
-  display: block;
-  margin-bottom: 8px;
-  color: #8b5cf6;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+@media (max-width: 480px) {
+  .estante {
+    width: calc(100% - 30px);
+    padding: 18px 0 40px;
+  }
+
+  .estante__cabecalho {
+    gap: 22px;
+    margin-bottom: 18px;
+    padding: 26px 22px;
+    border-radius: 19px;
+  }
+
+  .estante__estatisticas {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .estatistica {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .estatistica h2 {
+    font-size: 0.76rem;
+  }
+
+  .estatistica p {
+    font-size: 1.8rem;
+  }
+
+  .estante__controles {
+    display: grid;
+    gap: 13px;
+    margin-bottom: 18px;
+    padding: 13px;
+  }
+
+  .estante__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estatistica,
+  .estante__botao-cadastrar {
+    transition: none;
+  }
 }

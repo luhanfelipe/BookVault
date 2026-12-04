@@ -1,126 +1,185 @@
-
 .livro-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
   overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--paper);
+  box-shadow: 0 9px 24px rgb(52 37 25 / 7%);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 
 .livro-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 8%);
+  border-color: rgb(155 112 57 / 32%);
+  box-shadow: 0 18px 34px rgb(52 37 25 / 14%);
+  transform: translateY(-5px);
 }
 
 .livro-card__capa {
   display: block;
   width: 100%;
-  height: 260px;
+  height: 292px;
   object-fit: cover;
-  background-color: #f3f4f6;
+  background: #d8cbb6;
 }
 
 .livro-card__capa--vazia {
   display: grid;
   place-items: center;
-  color: #6b7280;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(210 154 77 / 20%), transparent 55%),
+    linear-gradient(145deg, #334a3d, #59422e);
+  color: #f2dfbd;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-style: italic;
 }
 
 .livro-card__conteudo {
-  padding: 16px;
+  padding: 17px 17px 4px;
 }
 
 .livro-card__status {
-  display: inline-block;
-  padding: 5px 9px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
 }
 
 .livro-card__status--quero-ler {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  border-color: #e9d8b8;
+  background: #f7ecd5;
+  color: #795722;
 }
 
 .livro-card__status--lendo {
-  background-color: #fef3c7;
-  color: #92400e;
+  border-color: #e6c58e;
+  background: #f7e6c8;
+  color: #80551c;
 }
 
 .livro-card__status--lido {
-  background-color: #dcfce7;
-  color: #166534;
-}
-
-.livro-card__status--em-pausa {
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  border-color: #c9d6c3;
+  background: #e6eee2;
+  color: #3e5b3e;
 }
 
 .livro-card__status--abandonado {
-  background-color: #fee2e2;
-  color: #991b1b;
+  border-color: #e4c4b8;
+  background: #f4e3dc;
+  color: #8a4c38;
 }
 
 .livro-card__titulo {
-  margin: 12px 0 6px;
-  font-size: 1.1rem;
-  line-height: 1.4;
+  margin: 12px 0 5px;
+  color: #33271f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .livro-card__autor {
   margin: 0;
-  color: #6b7280;
-  font-size: 0.9rem;
+  color: var(--muted);
+  font-size: 0.87rem;
 }
 
 .livro-card__progresso {
-  margin: 8px 0 0;
-  color: #4b5563;
-  font-size: 0.8rem;
-  font-weight: 600;
+  margin: 9px 0 0;
+  color: var(--forest-light);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .livro-card__generos {
-  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 17px 0;
+}
+
+.livro-card__genero-principal,
+.livro-card__genero-secundario {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  line-height: 1.3;
 }
 
 .livro-card__genero-principal {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background-color: #ede9fe;
-  color: #6d28d9;
-  font-size: 0.75rem;
-  font-weight: 600;
+  background: #e7dfc9;
+  color: #69502e;
+  font-weight: 700;
 }
 
 .livro-card__genero-secundario {
-  display: inline-block;
-  margin: 0 0 4px 6px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background-color: #f3f4f6;
-  color: #4b5563;
-  font-size: 0.75rem;
+  background: #edf0e8;
+  color: #596550;
 }
 
 .livro-card__detalhes {
-  margin: 0 16px 16px;
-  padding: 0;
+  align-self: flex-start;
+  margin: auto 17px 16px;
+  padding: 12px 0 0;
   border: 0;
   background: transparent;
-  color: #4f8a70;
+  color: var(--forest);
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.83rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .livro-card__detalhes:hover {
+  color: var(--amber-dark);
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .livro-card {
+    border-radius: 13px;
+  }
+
+  .livro-card__capa {
+    height: 200px;
+  }
+
+  .livro-card__conteudo {
+    padding: 12px 11px 3px;
+  }
+
+  .livro-card__titulo {
+    font-size: 0.97rem;
+  }
+
+  .livro-card__generos {
+    gap: 4px;
+    margin: 10px 11px 0;
+  }
+
+  .livro-card__detalhes {
+    margin: auto 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .livro-card {
+    transition: none;
+  }
+
+  .livro-card:hover {
+    transform: none;
+  }
 }

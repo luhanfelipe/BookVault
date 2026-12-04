@@ -322,13 +322,18 @@ function DetalhesLivro({
                   />
                   <div className="detalhes-livro__botoes-avaliacao">
                     <button
+                      className="detalhes-livro__botao-avaliacao--secundario"
                       type="button"
                       onClick={() => setEditandoAvaliacao(false)}
                       disabled={salvandoAvaliacao}
                     >
                       Cancelar
                     </button>
-                    <button type="submit" disabled={salvandoAvaliacao}>
+                    <button
+                      className="detalhes-livro__botao-avaliacao--primario"
+                      type="submit"
+                      disabled={salvandoAvaliacao}
+                    >
                       {salvandoAvaliacao ? 'Salvando...' : 'Salvar avaliação'}
                     </button>
                   </div>
@@ -336,6 +341,7 @@ function DetalhesLivro({
               ) : (
                 <div className="detalhes-livro__botoes-avaliacao">
                   <button
+                    className="detalhes-livro__botao-avaliacao--primario"
                     type="button"
                     onClick={iniciarEdicaoAvaliacao}
                     disabled={salvandoAvaliacao}
@@ -346,6 +352,7 @@ function DetalhesLivro({
                   </button>
                   {(livro.nota !== null || livro.resenha) && (
                     <button
+                      className="detalhes-livro__botao-avaliacao--secundario"
                       type="button"
                       onClick={excluirAvaliacao}
                       disabled={salvandoAvaliacao}
