@@ -17,7 +17,13 @@ public class Livro
 
     public decimal? Nota { get; set; }
 
+    public string? Resenha { get; set; }
+
     public StatusLeitura StatusLeitura { get; set; }
+
+    public int PaginaAtual { get; set; }
+
+    public int? TotalPaginas { get; set; }
 
     public string? Observacoes { get; set; }
 

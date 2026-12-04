@@ -89,12 +89,21 @@ namespace BookVault.API.Migrations
                     b.Property<string>("Observacoes")
                         .HasColumnType("longtext");
 
+                    b.Property<int>("PaginaAtual")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Resenha")
+                        .HasColumnType("longtext");
+
                     b.Property<int>("StatusLeitura")
                         .HasColumnType("int");
 
                     b.Property<string>("Titulo")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int?>("TotalPaginas")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

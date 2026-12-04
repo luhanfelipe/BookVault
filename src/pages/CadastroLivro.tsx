@@ -84,19 +84,45 @@ function CadastroLivro({ livroId, onCancelar, onSalvo }: CadastroLivroProps) {
       return
     }
 
-    setSalvando(true)
     const valorNumero = (nome: string) => {
       const valor = dados.get(nome)?.toString() ?? ''
       return valor ? Number(valor) : null
     }
+    const paginaAtual = valorNumero('paginaAtual') ?? 0
+    const totalPaginas = valorNumero('totalPaginas')
+    const nota = valorNumero('nota')
+    if (
+      !Number.isInteger(paginaAtual) ||
+      paginaAtual < 0 ||
+      (totalPaginas !== null &&
+        (!Number.isInteger(totalPaginas) ||
+          totalPaginas < 1 ||
+          paginaAtual > totalPaginas))
+    ) {
+      setErro('Informe uma página atual válida dentro do total de páginas.')
+      return
+    }
+
+    if (
+      nota !== null &&
+      (nota < 1 || nota > 5 || (nota * 2) % 1 !== 0)
+    ) {
+      setErro('A nota deve estar entre 1 e 5 estrelas, em incrementos de meia estrela.')
+      return
+    }
+
+    setSalvando(true)
     const livro: LivroEdicao = {
       titulo: dados.get('titulo')?.toString().trim() ?? '',
       autor: dados.get('autor')?.toString().trim() ?? '',
       descricao: dados.get('descricao')?.toString().trim() || null,
       capaUrl: dados.get('capaUrl')?.toString().trim() || null,
       anoPublicacao: valorNumero('anoPublicacao'),
-      nota: valorNumero('nota'),
+      nota,
+      resenha: dados.get('resenha')?.toString().trim() || null,
       statusLeitura,
+      paginaAtual,
+      totalPaginas,
       observacoes: dados.get('observacoes')?.toString().trim() || null,
       bibliotecaId: bibliotecaPadraoId,
       categoriasIds: categoriasSelecionadas,
@@ -178,11 +204,22 @@ function CadastroLivro({ livroId, onCancelar, onSalvo }: CadastroLivroProps) {
             id="nota"
             name="nota"
             type="number"
-            min="0"
+            min="1"
             max="5"
             step="0.5"
-            placeholder="De 0 a 5"
+            placeholder="De 1 a 5"
             defaultValue={livroInicial?.nota ?? ''}
+            disabled={carregando || salvando}
+          />
+        </div>
+
+        <div className="cadastro-livro__campo">
+          <label htmlFor="resenha">Resenha ou comentário pessoal</label>
+          <textarea
+            id="resenha"
+            name="resenha"
+            rows={4}
+            defaultValue={livroInicial?.resenha ?? ''}
             disabled={carregando || salvando}
           />
         </div>
@@ -212,9 +249,36 @@ function CadastroLivro({ livroId, onCancelar, onSalvo }: CadastroLivroProps) {
           >
             <option value="QueroLer">Quero ler</option>
             <option value="Lendo">Lendo</option>
-            <option value="Lido">Lido</option>
+            <option value="Lido">Concluído</option>
             <option value="Abandonado">Abandonado</option>
           </select>
+        </div>
+
+        <div className="cadastro-livro__campo">
+          <label htmlFor="pagina-atual">Página atual</label>
+          <input
+            id="pagina-atual"
+            name="paginaAtual"
+            type="number"
+            min="0"
+            step="1"
+            defaultValue={livroInicial?.paginaAtual ?? 0}
+            disabled={carregando || salvando}
+          />
+        </div>
+
+        <div className="cadastro-livro__campo">
+          <label htmlFor="total-paginas">Total de páginas</label>
+          <input
+            id="total-paginas"
+            name="totalPaginas"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Informe o total, se souber"
+            defaultValue={livroInicial?.totalPaginas ?? ''}
+            disabled={carregando || salvando}
+          />
         </div>
 
         <fieldset className="cadastro-livro__categorias">

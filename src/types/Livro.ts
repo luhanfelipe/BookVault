@@ -23,7 +23,11 @@ export interface Livro {
   capaUrl: string | null
   anoPublicacao: number | null
   nota: number | null
+  resenha: string | null
   statusLeitura: StatusLeitura
+  paginaAtual: number
+  totalPaginas: number | null
+  progressoPercentual: number | null
   observacoes: string | null
   categorias: CategoriaLivro[]
 }
@@ -35,7 +39,10 @@ export interface LivroEdicao {
   capaUrl: string | null
   anoPublicacao: number | null
   nota: number | null
+  resenha: string | null
   statusLeitura: StatusLeitura
+  paginaAtual: number
+  totalPaginas: number | null
   observacoes: string | null
   bibliotecaId: string
   categoriasIds: string[]
@@ -44,7 +51,7 @@ export interface LivroEdicao {
 export const statusLeituraLabels: Record<StatusLeitura, string> = {
   QueroLer: 'Quero ler',
   Lendo: 'Lendo',
-  Lido: 'Lido',
+  Lido: 'Concluído',
   Abandonado: 'Abandonado',
 }
 

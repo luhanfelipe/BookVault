@@ -27,6 +27,16 @@ public class LivrosController : ControllerBase
             return BadRequest("Título e autor são obrigatórios.");
         }
 
+        if (!ProgressoValido(dto.PaginaAtual, dto.TotalPaginas))
+        {
+            return BadRequest("A página atual deve estar entre zero e o total de páginas.");
+        }
+
+        if (!NotaValida(dto.Nota))
+        {
+            return BadRequest("A nota deve estar entre 1 e 5 estrelas.");
+        }
+
         var biblioteca = await _context.Bibliotecas
             .FirstOrDefaultAsync(b => b.Id == dto.BibliotecaId);
 
@@ -60,7 +70,10 @@ public class LivrosController : ControllerBase
             CapaUrl = dto.CapaUrl,
             AnoPublicacao = dto.AnoPublicacao,
             Nota = dto.Nota,
+            Resenha = dto.Resenha,
             StatusLeitura = dto.StatusLeitura,
+            PaginaAtual = dto.PaginaAtual,
+            TotalPaginas = dto.TotalPaginas,
             Observacoes = dto.Observacoes,
             BibliotecaId = dto.BibliotecaId,
 
@@ -89,6 +102,16 @@ public class LivrosController : ControllerBase
             string.IsNullOrWhiteSpace(dto.Autor))
         {
             return BadRequest("Título e autor são obrigatórios.");
+        }
+
+        if (!ProgressoValido(dto.PaginaAtual, dto.TotalPaginas))
+        {
+            return BadRequest("A página atual deve estar entre zero e o total de páginas.");
+        }
+
+        if (!NotaValida(dto.Nota))
+        {
+            return BadRequest("A nota deve estar entre 1 e 5 estrelas.");
         }
 
         var livro = await _context.Livros
@@ -120,7 +143,10 @@ public class LivrosController : ControllerBase
         livro.CapaUrl = dto.CapaUrl;
         livro.AnoPublicacao = dto.AnoPublicacao;
         livro.Nota = dto.Nota;
+        livro.Resenha = dto.Resenha;
         livro.StatusLeitura = dto.StatusLeitura;
+        livro.PaginaAtual = dto.PaginaAtual;
+        livro.TotalPaginas = dto.TotalPaginas;
         livro.Observacoes = dto.Observacoes;
 
         _context.LivroCategorias.RemoveRange(livro.Categorias);
@@ -140,6 +166,83 @@ public class LivrosController : ControllerBase
             .FirstAsync(l => l.Id == livro.Id);
 
         return Ok(ParaResposta(livroAtualizado));
+    }
+
+    [HttpPatch("{id:guid}/progresso")]
+    public async Task<IActionResult> AtualizarProgresso(
+        Guid id,
+        AtualizarProgressoDto dto)
+    {
+        var livro = await _context.Livros
+            .FirstOrDefaultAsync(l => l.Id == id);
+
+        if (livro is null)
+        {
+            return NotFound("Livro não encontrado.");
+        }
+
+        if (!ProgressoValido(dto.PaginaAtual, livro.TotalPaginas))
+        {
+            return BadRequest("A página atual deve estar entre zero e o total de páginas.");
+        }
+
+        livro.PaginaAtual = dto.PaginaAtual;
+        await _context.SaveChangesAsync();
+
+        var livroAtualizado = await _context.Livros
+            .Include(l => l.Categorias)
+                .ThenInclude(lc => lc.Categoria)
+            .FirstAsync(l => l.Id == livro.Id);
+
+        return Ok(ParaResposta(livroAtualizado));
+    }
+
+    [HttpPatch("{id:guid}/avaliacao")]
+    public async Task<IActionResult> AtualizarAvaliacao(
+        Guid id,
+        AtualizarAvaliacaoDto dto)
+    {
+        if (!NotaValida(dto.Nota))
+        {
+            return BadRequest("A nota deve estar entre 1 e 5 estrelas.");
+        }
+
+        var livro = await _context.Livros
+            .Include(l => l.Categorias)
+                .ThenInclude(lc => lc.Categoria)
+            .FirstOrDefaultAsync(l => l.Id == id);
+
+        if (livro is null)
+        {
+            return NotFound("Livro não encontrado.");
+        }
+
+        livro.Nota = dto.Nota;
+        livro.Resenha = string.IsNullOrWhiteSpace(dto.Resenha)
+            ? null
+            : dto.Resenha.Trim();
+
+        await _context.SaveChangesAsync();
+
+        return Ok(ParaResposta(livro));
+    }
+
+    [HttpDelete("{id:guid}/avaliacao")]
+    public async Task<IActionResult> RemoverAvaliacao(Guid id)
+    {
+        var livro = await _context.Livros
+            .FirstOrDefaultAsync(l => l.Id == id);
+
+        if (livro is null)
+        {
+            return NotFound("Livro não encontrado.");
+        }
+
+        livro.Nota = null;
+        livro.Resenha = null;
+        await _context.SaveChangesAsync();
+
+        return NoContent();
     }
 
     [HttpGet("{id:guid}")]
@@ -228,7 +331,13 @@ public class LivrosController : ControllerBase
             CapaUrl = livro.CapaUrl,
             AnoPublicacao = livro.AnoPublicacao,
             Nota = livro.Nota,
+            Resenha = livro.Resenha,
             StatusLeitura = livro.StatusLeitura.ToString(),
+            PaginaAtual = livro.PaginaAtual,
+            TotalPaginas = livro.TotalPaginas,
+            ProgressoPercentual = livro.TotalPaginas is > 0
+                ? Math.Round(livro.PaginaAtual * 100m / livro.TotalPaginas.Value, 1)
+                : null,
             Observacoes = livro.Observacoes,
 
             Categorias = livro.Categorias
@@ -240,5 +349,19 @@ public class LivrosController : ControllerBase
                 Principal = lc.Principal
             }).ToList()
         };
+    }
+
+    private static bool ProgressoValido(int paginaAtual, int? totalPaginas)
+    {
+        return paginaAtual >= 0 &&
+               (totalPaginas is null ||
+                totalPaginas > 0 && paginaAtual <= totalPaginas);
+    }
+
+    private static bool NotaValida(decimal? nota)
+    {
+        return nota is null ||
+               nota >= 1 && nota <= 5 &&
+               decimal.Truncate(nota.Value * 2) == nota.Value * 2;
     }
 }

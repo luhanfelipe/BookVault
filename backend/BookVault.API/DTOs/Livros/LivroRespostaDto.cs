@@ -16,7 +16,15 @@ public class LivroRespostaDto
 
     public decimal? Nota { get; set; }
 
+    public string? Resenha { get; set; }
+
     public string StatusLeitura { get; set; } = string.Empty;
+
+    public int PaginaAtual { get; set; }
+
+    public int? TotalPaginas { get; set; }
+
+    public decimal? ProgressoPercentual { get; set; }
 
     public string? Observacoes { get; set; }
 

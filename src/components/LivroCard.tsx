@@ -35,6 +35,15 @@ function LivroCard({ livro, onSelecionar }: LivroCardProps) {
 
         <h2 className="livro-card__titulo">{livro.titulo}</h2>
         <p className="livro-card__autor">{livro.autor}</p>
+        {livro.totalPaginas !== null ? (
+          <p className="livro-card__progresso">
+            {livro.progressoPercentual?.toLocaleString('pt-BR')}% lido
+          </p>
+        ) : livro.paginaAtual > 0 ? (
+          <p className="livro-card__progresso">
+            Página {livro.paginaAtual}
+          </p>
+        ) : null}
       </div>
 
       <div className="livro-card__generos">

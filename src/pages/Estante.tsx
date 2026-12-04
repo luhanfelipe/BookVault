@@ -112,7 +112,7 @@ function Estante({ onCadastrar, onSelecionarLivro }: EstanteProps) {
           <p>{estatisticas.total}</p>
         </article>
         <article className="estatistica">
-          <h2>Livros lidos</h2>
+          <h2>Concluídos</h2>
           <p>{estatisticas.lidos}</p>
         </article>
         <article className="estatistica">

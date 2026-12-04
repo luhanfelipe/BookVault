@@ -20,6 +20,10 @@ async function requisicao<T>(
     throw new Error(mensagem || `Falha na requisição (${resposta.status}).`)
   }
 
+  if (resposta.status === 204) {
+    return undefined as T
+  }
+
   return resposta.json() as Promise<T>
 }
 
@@ -53,5 +57,39 @@ export function salvarLivro(
       method: id ? 'PUT' : 'POST',
       body: JSON.stringify(livro),
     },
+  )
+}
+
+export function atualizarProgresso(
+  id: string,
+  paginaAtual: number,
+): Promise<Livro> {
+  return requisicao(
+    `/api/Livros/${encodeURIComponent(id)}/progresso`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ paginaAtual }),
+    },
+  )
+}
+
+export function salvarAvaliacao(
+  id: string,
+  nota: number | null,
+  resenha: string | null,
+): Promise<Livro> {
+  return requisicao(
+    `/api/Livros/${encodeURIComponent(id)}/avaliacao`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ nota, resenha }),
+    },
+  )
+}
+
+export function removerAvaliacao(id: string): Promise<void> {
+  return requisicao(
+    `/api/Livros/${encodeURIComponent(id)}/avaliacao`,
+    { method: 'DELETE' },
   )
 }
